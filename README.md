@@ -1,6 +1,6 @@
 # Widefield Research — Public Observatory Site
 
-Official public web presence for **Widefield Research** (Sydney, Australia) — an independent scientific AI research institute screening open orbital, geophysical, archaeological, historical, and biological archives for overlooked scientific signals.
+Official public web presence for **Widefield Research** (Sydney, Australia) — an independent scientific research institute conducting open-archive investigations, reproducible benchmarks, and negative results.
 
 - **Website:** https://widefieldresearch.org
 - **Principal Investigator:** Jack Taylor ([ORCID 0009-0008-9967-7201](https://orcid.org/0009-0008-9967-7201))

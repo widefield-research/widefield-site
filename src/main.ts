@@ -445,7 +445,7 @@ function renderOverviewDynamicSections(): string {
         <div>
           <h2 id="approach-heading">How Widefield Research Is Different</h2>
           <p class="band-lead">
-            Most AI science labs chase commercial biotech or generate bulk unvetted papers. Widefield Research is
+            Most high-volume research initiatives chase crowded commercial biotech or bulk unvetted preprints. Widefield Research is
             built in the opposite direction: human-led, falsification-first, and focused on overlooked public archives
             nobody else is screening.
           </p>
@@ -481,13 +481,13 @@ function renderOverviewDynamicSections(): string {
       </div>
 
       <div class="contrast-block">
-        <h3>Widefield Research vs. Mainstream AI Science</h3>
+        <h3>Widefield Research vs. Conventional High-Volume Screening</h3>
         <div class="table-scroll">
           <table class="atlas-table contrast-table">
             <thead>
               <tr>
                 <th scope="col">Dimension</th>
-                <th scope="col">Mainstream AI Science &amp; AI Hype</th>
+                <th scope="col">High-Volume Unvetted Screening</th>
                 <th scope="col">Widefield Research</th>
               </tr>
             </thead>
@@ -498,9 +498,9 @@ function renderOverviewDynamicSections(): string {
                 <td>Under-screened physical, orbital, historical, acoustic, and museum-bycatch public archives.</td>
               </tr>
               <tr>
-                <td>Role of AI</td>
+                <td>Verification discipline</td>
                 <td>Maximizes hypothesis volume or auto-drafts manuscripts at scale.</td>
-                <td>Falsification-gated screening instrument; every run locks criteria via SHA-256 and faces an isolated red-team skeptic.</td>
+                <td>Falsification-gated screening; every run locks criteria via SHA-256 and faces an isolated adversarial review.</td>
               </tr>
               <tr>
                 <td>Dead ends &amp; failures</td>
@@ -558,10 +558,10 @@ function renderGraveyardTeaser(): string {
   return `
     <div class="graveyard-teaser" aria-labelledby="killed-teaser-heading">
       <div>
-        <h3 id="killed-teaser-heading">What Our AI Killed Before Showing Anyone</h3>
+        <h3 id="killed-teaser-heading">What Our Screening Killed Before Showing Anyone</h3>
         <p>
-          Automated tools can hallucinate exciting leads faster than scientists can check them. To keep Widefield
-          Research completely immune to AI slop, we reject <strong>${gy.factory_rejection_rate_pct.toFixed(1)}%</strong>
+          Automated screening pipelines can surface exciting false leads faster than scientists can check them. To keep Widefield
+          Research immune to low-rigor hype, we reject <strong>${gy.factory_rejection_rate_pct.toFixed(1)}%</strong>
           of newly proposed ideas before writing a single line of pipeline code—and publish every killed idea and
           falsified research track openly.
         </p>
@@ -585,15 +585,15 @@ function renderKilledIdeasPage(): string {
   const gy = data.killed_ideas_graveyard;
   const survivors = data.discovery_catalog_survivors || [];
   if (!gy) {
-    return `<div class="page-hero"><h1>What Our AI Killed</h1><p>Graveyard telemetry is currently rebuilding.</p></div>`;
+    return `<div class="page-hero"><h1>What Our Screening Killed</h1><p>Graveyard telemetry is currently rebuilding.</p></div>`;
   }
   const cats = gy.category_counts || {};
   return `
     <div class="page-hero">
-      <h1>What Our AI Killed — The Public Graveyard</h1>
+      <h1>What Our Screening Killed — The Public Graveyard</h1>
       <p>
-        Most AI projects only show you their highlight reel. Widefield Research publishes every idea our automated
-        data probes, 8-layer prior-art crowding radar, and zero-context red-team skeptics rejected—alongside full
+        Most research groups only show you their highlight reel. Widefield Research publishes every idea our automated
+        data probes, 8-layer prior-art crowding radar, and isolated red-team skeptics rejected—alongside full
         research tracks empirically closed as negative results. Out of <strong>${gy.total_screened_factory}</strong>
         fresh ideas screened, <strong>${gy.factory_killed} (${gy.factory_rejection_rate_pct.toFixed(1)}%)</strong>
         were killed before a single pipeline ran, plus <strong>${gy.historical_tracks_killed}</strong> historical
@@ -913,10 +913,10 @@ function renderResearchersPage(): string {
       </div>
 
       <p>
-        <strong>${esc(data.brand.name)}</strong> is an independent scientific AI research institute founded by
+        <strong>${esc(data.brand.name)}</strong> is an independent scientific research institute founded by
         <strong>${esc(data.brand.founder)}</strong> in <strong>${esc(data.brand.location)}</strong>
         (${renderOrcidBadge()}). We combine reproducible multi-physics signal processing with adversarially
-        red-teamed AI triage to examine overlooked public archives—producing concise, verification-ready
+        audited screening to examine overlooked public archives—producing concise, verification-ready
         dossiers and open scientific benchmarks for museum curators, geological surveys, heritage agencies,
         and university laboratories.
       </p>
@@ -933,14 +933,13 @@ function renderResearchersPage(): string {
         </ul>
       </div>
 
-      <h2>Anti-Slop Screening &amp; Prior-Art Crowding Radar</h2>
+      <h2>Pre-Registration &amp; Prior-Art Crowding Radar</h2>
       <p>
-        Because generative AI has flooded preprint servers with unvetted submissions, Widefield Research operates
-        strictly as a human-PI-led institute where AI is used as a falsification-gated screening instrument—never
-        as an automated paper mill. Every candidate niche must clear a live <code>n &ge; 20</code> file-header and
-        license probe, a fault-isolated 8-layer zero-LLM prior-art radar (Europe PMC full-text, OpenAlex
+        Widefield Research operates strictly as a human-PI-led institute built around falsification-gated
+        screening—never as a high-volume paper mill. Every candidate niche must clear a live <code>n &ge; 20</code>
+        file-header and license probe, a fault-isolated 8-layer prior-art radar (Europe PMC full-text, OpenAlex
         multidisciplinary works, dataset-DOI citation graphs, Zenodo, OpenAIRE, arXiv, NSF awards, and GitHub),
-        and an isolated zero-context adversarial skeptic before a single pipeline runs.
+        and an isolated adversarial skeptic before a single pipeline runs.
         ${
           data.killed_ideas_graveyard
             ? ` We publish every rejected concept and closed negative track in our <a href="#killed-ideas" data-route="killed-ideas">public Killed Ideas Graveyard (${data.killed_ideas_graveyard.total_killed_public} entries)</a>.`
