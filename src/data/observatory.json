@@ -1147,7 +1147,7 @@
       "unresolved_cases": 0,
       "false_alerts_logged": 30,
       "untested_dependencies": "Track 1 buried complex craters require 3D petroleum seismic reflection cubes (400 m potential fields falsified); Track 2 scaling requires removing 0.10 melosh floor, adding closed-contour ridge/drainage-breach filter, widening tile overlaps (>=2.5 R_max), fresh un-reused holdout validation, and physical shock petrography (MAPS 10.1111/maps.70163)",
-      "next_discriminating_experiment": "Published v1.1.0 on Zenodo (https://doi.org/10.5281/zenodo.25718898) with EarthArXiv preprint PDF ready for submission; Track 1 400 m geophysics permanently CLOSED; reopen Track 2 only as v4 after removing 0.10 melosh floor, adding closed-contour drainage-breach filter, and passing a fresh un-reused holdout.",
+      "next_discriminating_experiment": "Published v1.1.0 on EarthArXiv (https://doi.org/10.31223/X5ZN79) and Zenodo (https://doi.org/10.5281/zenodo.25718898); Track 1 400 m geophysics permanently CLOSED; reopen Track 2 only as v4 after removing 0.10 melosh floor, adding closed-contour drainage-breach filter, and passing a fresh un-reused holdout.",
       "updated_at": "2026-12-24T08:07:27.351177",
       "unresolved_active_cases": 0,
       "unresolved_watchlist_cases": 0,

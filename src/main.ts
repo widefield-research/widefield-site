@@ -145,7 +145,7 @@ const FEATURED_PLATES: Record<string, FeaturedPlate> = {
     mediaUrl: "./media/p02_wa_pilot_aligned_multiphysics.png",
     summary:
       "Rectified v1.1 dual-track benchmark (43/43 SHA-256 verified): Track 1 deterministically falsifies this 400 m national potential-field pipeline on buried complex craters (Sed-HO 5 localized AUC 0.095–0.175; 0/1,011 unexplained WA mineral drill-core clusters). Track 2 zero-training Melosh/Pike morphometry reaches 0.9677 masked Young/Preserved AUC (0.000 FP/1,000 km² in 661.4 km² forested Missouri 1 m LiDAR; Wolfe Creek Rank #1 at 18.7 m off-center check, previously in holdout), but drops to 0.8784 raw unmasked with 7.7× more FPs (23/111), formally fails Gate 2 on karst (3/111 = 2.70% FPR), and found 0 novel impact craters.",
-    provenance: "Published on Zenodo: https://doi.org/10.5281/zenodo.25718898 (v1.1.0, ODbL-1.0 / CC-BY-4.0 / MIT) · Open sources: Geoscience Australia Magmap/Gravmap/Radmap · WA DEMIRS SLIP · USGS 3DEP 1 m LiDAR · Copernicus GLO-30 · Cavosie et al. 2026 criteria.",
+    provenance: "EarthArXiv Preprint: https://doi.org/10.31223/X5ZN79 · Zenodo Archive: https://doi.org/10.5281/zenodo.25718898 (v1.1.0, ODbL-1.0 / CC-BY-4.0 / MIT) · Open sources: Geoscience Australia Magmap/Gravmap/Radmap · WA DEMIRS SLIP · USGS 3DEP 1 m LiDAR · Copernicus GLO-30 · Cavosie et al. 2026 criteria.",
   },
 };
 
@@ -277,7 +277,7 @@ function openOpportunityModal(opp: Opportunity): void {
     }
     ${
       opp.opportunity_id === "02-impact-core"
-        ? `<p style="margin:0.75rem 0"><a class="btn-ink" href="https://doi.org/10.5281/zenodo.25718898" target="_blank" rel="noopener noreferrer">Open Published Zenodo Benchmark (DOI: 10.5281/zenodo.25718898) ↗</a></p>`
+        ? `<div class="action-row" style="margin:0.75rem 0"><a class="btn-ink" href="https://doi.org/10.31223/X5ZN79" target="_blank" rel="noopener noreferrer">Read EarthArXiv Preprint (DOI: 10.31223/X5ZN79) ↗</a><a class="btn-outline" href="https://doi.org/10.5281/zenodo.25718898" target="_blank" rel="noopener noreferrer">Open Zenodo Archive (DOI: 10.5281/zenodo.25718898) ↗</a></div>`
         : ""
     }
     <ul class="rule-list">
@@ -431,7 +431,8 @@ function renderOverviewDynamicSections(): string {
                   <div class="action-row">
                     <button type="button" class="btn-ink" data-open-media="${esc(multiPhysics.id)}">Inspect Multi-Physics Plate</button>
                     <button type="button" class="btn-outline" data-open-opp="02-impact-core">Read Investigation Dossier</button>
-                    <a class="btn-outline" href="https://doi.org/10.5281/zenodo.25718898" target="_blank" rel="noopener noreferrer">Open Zenodo Archive (DOI) ↗</a>
+                    <a class="btn-outline" href="https://doi.org/10.31223/X5ZN79" target="_blank" rel="noopener noreferrer">EarthArXiv Preprint (DOI) ↗</a>
+                    <a class="btn-outline" href="https://doi.org/10.5281/zenodo.25718898" target="_blank" rel="noopener noreferrer">Zenodo Archive (DOI) ↗</a>
                   </div>
                 </div>
               </article>`
@@ -990,7 +991,8 @@ function renderResearchersPage(): string {
         <strong>Verified Institutional Anchors:</strong>
         <a href="https://github.com/widefield-research" target="_blank" rel="noopener noreferrer">GitHub Organization (widefield-research)</a> ·
         <a href="https://zenodo.org/communities/widefield-research/" target="_blank" rel="noopener noreferrer">Zenodo Community (widefield-research)</a> ·
-        <a href="https://doi.org/10.5281/zenodo.25718898" target="_blank" rel="noopener noreferrer">Project 02 Benchmark (DOI: 10.5281/zenodo.25718898)</a> ·
+        <a href="https://doi.org/10.31223/X5ZN79" target="_blank" rel="noopener noreferrer">Project 02 EarthArXiv Preprint (DOI: 10.31223/X5ZN79)</a> ·
+        <a href="https://doi.org/10.5281/zenodo.25718898" target="_blank" rel="noopener noreferrer">Project 02 Zenodo Benchmark (DOI: 10.5281/zenodo.25718898)</a> ·
         ${renderOrcidBadge()}
       </p>
     </article>
