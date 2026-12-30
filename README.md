@@ -1,14 +1,14 @@
 # Widefield Research — Public Observatory Site
 
-Official public web presence for **Widefield Research** (Sydney, Australia) — an independent scientific research institute conducting open-archive investigations, reproducible benchmarks, and negative results.
+Public website for **Widefield Research** — an independent open-archive research project by Jack Taylor in Sydney, Australia, publishing reproducible benchmarks, pre-registered screening tools, and open negative results.
 
 - **Website:** https://widefieldresearch.org
-- **Principal Investigator:** Jack Taylor ([ORCID 0009-0008-9967-7201](https://orcid.org/0009-0008-9967-7201))
+- **Researcher:** Jack Taylor ([ORCID 0009-0008-9967-7201](https://orcid.org/0009-0008-9967-7201))
 - **Contact:** `research@widefieldresearch.org`
 
 ## Architecture & Privacy Guarantees
 
-This repository contains **exclusively** privacy-audited public web source code, redacted visual evidence plates, and summary catalog metadata.
+This repository contains **exclusively** privacy-audited public web source code, real open-archive visual evidence plates, and summary catalog metadata.
 
 - Zero raw archaeological, cave, heritage, or sensitive-species coordinates are stored in this repository.
 - Zero private correspondence, draft IDs, or personal machine paths are present.

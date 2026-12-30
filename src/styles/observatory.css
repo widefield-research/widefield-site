@@ -190,9 +190,9 @@ a:hover {
 }
 
 .atlas-emblem {
-  width: 44px;
-  height: 44px;
-  object-fit: cover;
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
   flex-shrink: 0;
 }
 
@@ -299,16 +299,15 @@ a:hover {
   transform: scale(1.012);
 }
 
-/* Lower-left bone rag-paper cartouche placard — bound directly to measured scaffold boxes */
+/* Lower-left bone rag-paper cartouche placard */
 .cartouche-panel {
   position: absolute;
   left: 3.06%;
-  top: 52.41%;
-  width: 29.2%;
+  bottom: 5.5%;
+  width: 31.5%;
   min-width: 376px;
-  max-width: 446px;
-  height: 39.56%;
-  min-height: 190px;
+  max-width: 468px;
+  height: auto;
   background: #f6f5ea;
   border: 1px solid #585b57;
   padding: 4px;
@@ -317,13 +316,40 @@ a:hover {
 }
 
 .cartouche-inner {
-  height: 100%;
   border: 1px solid #bdbcb2;
   padding: 15px 17px 14px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 9px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 2px;
+}
+
+.hero-doi-links {
+  display: inline-flex;
+  align-items: center;
   gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.hero-doi-links a {
+  color: var(--cobalt);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(27, 77, 122, 0.35);
+}
+
+.hero-doi-links a:hover {
+  color: var(--oxide);
+  border-bottom-color: var(--oxide);
 }
 
 .hero-headline {
@@ -1161,9 +1187,10 @@ table.contrast-table td:nth-child(3) {
   color: var(--ink-muted);
 }
 
-/* Researchers / Institutional Briefing Sheet */
+/* Researchers / Partner Briefing Sheet */
 .briefing-sheet {
   max-width: 960px;
+  margin-inline: auto;
   background: var(--paper-elevated);
   border: 1px solid var(--rule);
   padding: clamp(24px, 4vw, 48px);
@@ -1307,9 +1334,9 @@ table.atlas-table thead th {
 }
 
 .footer-emblem {
-  width: 32px;
-  height: 32px;
-  object-fit: cover;
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
   flex-shrink: 0;
 }
 
@@ -1472,6 +1499,12 @@ dialog.atlas-dialog::backdrop {
   .atlas-nav {
     gap: 6px 14px;
     width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .atlas-nav a {
+    font-size: 12px;
+    white-space: nowrap;
   }
   .foldout-frame {
     aspect-ratio: auto;

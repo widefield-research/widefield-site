@@ -58,13 +58,10 @@ interface KilledIdeasGraveyard {
 
 interface CatalogSurvivor {
   idea_id: string;
-  batch_id: string;
   title: string;
   domain: string;
   discovery_pillar: string;
   scientific_score: number;
-  story_coolness: string;
-  story_coolness_score: number;
   hook_1_liner: string;
   prior_art_bucket: string;
 }
@@ -85,6 +82,7 @@ const data = rawData as {
     founder: string;
     location: string;
     orcid_id: string;
+    email?: string;
     public_contact_note: string;
   };
   scorecard: {
@@ -116,36 +114,36 @@ interface FeaturedPlate {
 const FEATURED_PLATES: Record<string, FeaturedPlate> = {
   plate01: {
     id: "plate01",
-    plateCode: "PLATE 01 · ARCHIVAL AUDIO METROLOGY",
-    projectId: "12-hum-pitch-78rpm",
-    title: "Mains-Hum Artifact Firewall & Cross-Studio Groove-Invariance Metrology (6,706 78 rpm Transfers, Paper A v1.2.0)",
-    badge: "Release #1 · Paper A v1.2.0 RC · L4 Audited Benchmark",
-    mediaUrl: "./media/p12_paperA_firewall_and_groove_invariance.png",
+    plateCode: "PLATE 01 · BARE-EARTH LIDAR MORPHOMETRY",
+    projectId: "02-impact-core",
+    title: "Barringer Crater, Arizona — USGS 3DEP 1 m Bare-Earth LiDAR Positive Control (Impact Crater Benchmark v1.1)",
+    badge: "Published v1.1 · EarthArXiv 10.31223/X5ZN79 · Zenodo 10.5281/zenodo.25718898",
+    mediaUrl: "./assets/plates/foldout-map-plate.webp",
     summary:
-      "Screening 6,706 physics-valid lossless Internet Archive 78 rpm shellac transfers (+171 earlier cross-studio pairs; 13 SHA-256 locks) with a 5-guard artifact firewall yields 1/1,000 (0.100%; stereo 1/736 = 0.136%) pre-1920 acoustic false positives vs. 4/1,000 raw v3_3 (exact paired McNemar p = 0.25), 45/65 (69.2%) non-pin cross-studio speed tracking across archived and 4 clean anti-aliased resamplers (20,000-trial selection-aware permutation null p = 5.0e-5), and −57.5% domestic US 60 Hz Classical A4 IQR collapse (−31.2% pooled). Explicitly discloses residual 96 kHz Stage 2.0–2.2 uncertainty, AI-assisted-only visual review pending N = 120 blinded specialist adjudication, pending non-IA physical-speed replication, and Paper B held.",
-    provenance: "Open sources: Internet Archive Great 78 Project (lossless FLACs; zero raw audio redistributed) · Standalone fail-closed CLI hum_speed_check.py · CC-BY-4.0.",
+      "Real USGS 3DEP 1 m bare-earth LiDAR elevation model (resampled to a 5 m grid) showing Barringer Crater's measured 593 m rim radius and steep simple-crater bowl. In our published v1.1 benchmark (43/43 SHA-256 verified files), Track 1 falsified 400 m national potential-field screening for buried complex craters (0/1,011 unexplained WA drill-core clusters), while Track 2 zero-training LiDAR morphometry reached 0.968 masked Young/Preserved AUC (0.878 raw unmasked, proving strong mask dependence), failed its karst false-positive gate (2.70% FPR), and found 0 novel impact craters across 11,639 km².",
+    provenance: "Open source: USGS 3DEP 1 m Bare-Earth LiDAR (Public Domain) · EarthArXiv Preprint: https://doi.org/10.31223/X5ZN79 · Zenodo Archive: https://doi.org/10.5281/zenodo.25718898 (v1.1.0).",
   },
   plate02: {
     id: "plate02",
-    plateCode: "PLATE 02 · CODICOLOGY",
+    plateCode: "PLATE 02 · MEDIEVAL BOOK BINDINGS",
     projectId: "06-membra-disjecta",
-    title: "Recycled Medieval Manuscript Fragments & Ghost-Ink Offsets in 1450–1700 Bindings",
-    badge: "2,448 Books · 746 AI-Assisted Plates · 0 Confirmed Yet",
-    mediaUrl: "./media/p06_membra_disjecta_bindings.png",
+    title: "Recycled 12th-Century Latin Parchment Wrappers — Stadtbibliothek Schaffhausen, Y+ 13 (1513)",
+    badge: "2,448 Books Screened · 746 AI-Assisted Plates · 0 Confirmed Yet",
+    mediaUrl: "./assets/plates/plate02-manuscript.webp",
     summary:
-      "Across four audited tracks covering 2,448 valid 1450–1700 early printed volumes from six open European IIIF libraries (BSB Munich, Vatican DigiVatLib, Swiss e-rara, Oxford Bodleian, ONB Vienna, and SBB Berlin), 746/746 AI-assisted forensic plates under founder oversight surfaced 38 unique fragment volumes: 23 cataloged rediscoveries, 6 Tier-1 open-OPAC candidate omissions, and 9 blind-spot holds (0 externally confirmed novel discoveries pending two narrow curatorial inquiries; ghost_ink_v4 retired for zero marginal discovery yield over PKS-02).",
-    provenance: "Open IIIF Archives: BSB MDZ · Vatican DigiVatLib · e-rara · Bodleian · ONB · SBB · Curator Verification Pending.",
+      "Real Public Domain IIIF scans from Swiss e-rara showing continuous 12th-century Latin parchment leaves (Sermo 67 into Vita S. Gregorii with a red Lombardic G initial) recycled as binding wrappers on a 1513 imprint. Across four audited tracks covering 2,448 valid 1450–1700 printed volumes from six European IIIF libraries (Vatican, Munich, Oxford, Berlin, Vienna, and Swiss e-rara), 746/746 AI-assisted forensic plates under solo oversight surfaced 38 unique fragment volumes: 23 cataloged rediscoveries, 6 open-OPAC candidate omissions, and 9 blind-spot holds (0 externally confirmed novel discoveries pending narrow curatorial inquiries).",
+    provenance: "Real IIIF scan: Stadtbibliothek Schaffhausen, Y+ 13 (e-rara.ch, Public Domain Mark, doi:10.3931/e-rara-79837) · Open Archives: BSB MDZ · Vatican DigiVatLib · e-rara · Bodleian · ONB · SBB.",
   },
   plate03: {
     id: "plate03",
     plateCode: "PLATE 03 · PLANETARY GEOLOGY",
     projectId: "02-impact-core",
-    title: "Open Dual-Track Impact Crater Screening Benchmark (v1.1 — Negative Potential Fields & Mask-Dependent LiDAR)",
-    badge: "Track 1 Negative · Track 2 Masked AUC 0.968 / Raw 0.878 · Gate 2 Fail",
-    mediaUrl: "./media/p02_wa_pilot_aligned_multiphysics.png",
+    title: "Wolfe Creek Crater, Western Australia — Copernicus GLO-30 DEM & Cross-Section Profiles (Benchmark v1.1)",
+    badge: "Published v1.1 · Track 1 Negative · Track 2 Karst Gate Fail",
+    mediaUrl: "./assets/plates/plate03-crater.webp",
     summary:
-      "Rectified v1.1 dual-track benchmark (43/43 SHA-256 verified): Track 1 deterministically falsifies this 400 m national potential-field pipeline on buried complex craters (Sed-HO 5 localized AUC 0.095–0.175; 0/1,011 unexplained WA mineral drill-core clusters). Track 2 zero-training Melosh/Pike morphometry reaches 0.9677 masked Young/Preserved AUC (0.000 FP/1,000 km² in 661.4 km² forested Missouri 1 m LiDAR; Wolfe Creek Rank #1 at 18.7 m off-center check, previously in holdout), but drops to 0.8784 raw unmasked with 7.7× more FPs (23/111), formally fails Gate 2 on karst (3/111 = 2.70% FPR), and found 0 novel impact craters.",
-    provenance: "EarthArXiv Preprint: https://doi.org/10.31223/X5ZN79 · Zenodo Archive: https://doi.org/10.5281/zenodo.25718898 (v1.1.0, ODbL-1.0 / CC-BY-4.0 / MIT) · Open sources: Geoscience Australia Magmap/Gravmap/Radmap · WA DEMIRS SLIP · USGS 3DEP 1 m LiDAR · Copernicus GLO-30 · Cavosie et al. 2026 criteria.",
+      "Real Copernicus GLO-30 digital elevation map and orthogonal W→E and N→S terrain profiles of Wolfe Creek Crater (0.88 km diameter, Western Australia), clearly showing its simple flat alluvial floor and raised rim with no central peak. Rectified v1.1 dual-track benchmark (43/43 SHA-256 verified): Track 1 deterministically falsifies 400 m national potential fields for buried complex craters (localized AUC 0.095–0.175; 0/1,011 unexplained WA drill-core clusters); Track 2 zero-training morphometry reaches 0.9677 masked Young/Preserved AUC (0.8784 raw unmasked), fails Gate 2 on karst (2.70% FPR), and found 0 novel impact craters.",
+    provenance: "Open source: Copernicus GLO-30 DEM (ESA) · EarthArXiv Preprint: https://doi.org/10.31223/X5ZN79 · Zenodo Archive: https://doi.org/10.5281/zenodo.25718898 (v1.1.0, ODbL-1.0 / CC-BY-4.0 / MIT).",
   },
 };
 
@@ -168,10 +166,18 @@ const ROUTE_ALIASES: Record<string, string> = {
 const KILL_CATEGORY_META: Record<string, { label: string; cls: string }> = {
   ALREADY_DONE: { label: "Already Done", cls: "meta-tag meta-tag-oxide" },
   PHYSICS_SNR: { label: "Physics / Signal Limit", cls: "meta-tag meta-tag-oxide" },
-  DATA_MIRAGE: { label: "Data Mirage", cls: "meta-tag" },
+  DATA_MIRAGE: { label: "Data / Access Limit", cls: "meta-tag" },
+  DEPRIORITIZED_SCOPE: { label: "Deprioritized / Scope Cut", cls: "meta-tag" },
   CLOSED_NEGATIVE: { label: "Closed Negative", cls: "meta-tag meta-tag-cobalt" },
   MERGED_DUPLICATE: { label: "Merged Duplicate", cls: "meta-tag meta-tag-cobalt" },
   UNVERIFIED_BLIND_SPOT: { label: "Prior-Art Blind Spot", cls: "meta-tag" },
+};
+
+const PROJECT_LABELS: Record<string, string> = {
+  "01-terra-incognita": "SUB-CANOPY LIDAR & SONAR",
+  "02-impact-core": "PLANETARY GEOLOGY",
+  "06-membra-disjecta": "MEDIEVAL BINDINGS",
+  "12-hum-pitch-78rpm": "ARCHIVAL AUDIO METROLOGY",
 };
 
 function esc(s: unknown): string {
@@ -207,7 +213,7 @@ function friendlyBadge(opp: Opportunity): { text: string; cls: string } {
     return { text: "Held · Internal Archive", cls: "meta-tag meta-tag-oxide" };
   }
   if (st.includes("VERIFIED_CLOSEOUT") || st.includes("COMPLETE") || st.includes("PILOT_1000")) {
-    return { text: "Audited Benchmark · L4", cls: "meta-tag meta-tag-cobalt" };
+    return { text: "Audited Benchmark", cls: "meta-tag meta-tag-cobalt" };
   }
   if (st.includes("AWAITING_CUSTODIAN")) {
     return { text: "In Custodian Review", cls: "meta-tag meta-tag-oxide" };
@@ -218,7 +224,7 @@ function friendlyBadge(opp: Opportunity): { text: string; cls: string } {
   if (st.includes("QUEUED_HIGH")) {
     return { text: "Next Frontier · High Priority", cls: "meta-tag" };
   }
-  return { text: `Open Archive Track · L${opp.readiness_level}`, cls: "meta-tag" };
+  return { text: `Open Archive Track`, cls: "meta-tag" };
 }
 
 function renderOrcidBadge(): string {
@@ -329,12 +335,12 @@ function renderOverviewDynamicSections(): string {
                     <img src="${esc(humFirewall.media_url)}" alt="${esc(humFirewall.title)}" loading="lazy" />
                   </button>
                   <div class="exhibition-plate-foot">
-                    <span>FIG. 01 · RELEASE #1 (PAPER A v1.2.0 RC) · 6,706 VALID 78s</span>
+                    <span>FIG. 01 · ARCHIVAL AUDIO METROLOGY · 6,706 VALID 78s</span>
                     <span>Click to inspect full resolution</span>
                   </div>
                 </div>
                 <div class="exhibition-copy">
-                  <span class="plate-index-line">ARCHIVAL AUDIO METROLOGY · 12-HUM-PITCH-78RPM · PAPER A v1.2.0 RC (L4)</span>
+                  <span class="plate-index-line">ARCHIVAL AUDIO METROLOGY · HELD FOR SPECIALIST REVIEW</span>
                   <h3>Recovering 1925–1955 transfer speed from wall-outlet mains hum</h3>
                   <p>
                     Across 6,706 physics-valid lossless Internet Archive 78 rpm transfers (+171 earlier cross-studio
@@ -381,7 +387,7 @@ function renderOverviewDynamicSections(): string {
                   </div>
                 </div>
                 <div class="exhibition-copy">
-                  <span class="plate-index-line">SUB-CANOPY &amp; MARITIME FORENSICS · 01-TERRA-INCOGNITA</span>
+                  <span class="plate-index-line">SUB-CANOPY LIDAR &amp; MARITIME SONAR · CUSTODIAN REVIEW</span>
                   <h3>Uncovering buried earthworks and seafloor targets responsibly</h3>
                   <p>
                     Cross-examining open Mesoamerican bare-earth LiDAR, historical European forest surveys, and
@@ -415,7 +421,7 @@ function renderOverviewDynamicSections(): string {
                   </div>
                 </div>
                 <div class="exhibition-copy">
-                  <span class="plate-index-line">PLANETARY GEOLOGY · 02-IMPACT-CORE · BENCHMARK v1.1 (L4)</span>
+                  <span class="plate-index-line">PLANETARY GEOLOGY · PUBLISHED BENCHMARK v1.1</span>
                   <h3>Negative potential-field benchmark &amp; mask-dependent bare-earth LiDAR limits</h3>
                   <p>
                     Rectified v1.1 benchmark (43/43 SHA-256 verified): Track 1 deterministically falsifies this tested
@@ -466,9 +472,9 @@ function renderOverviewDynamicSections(): string {
         <div class="principle-col">
           <h3>Built to Kill False Alarms First</h3>
           <p>
-            Before we write a line of analysis code, every idea runs through a live data-slice probe, a fault-isolated
-            8-layer prior-art crowding check, SHA-256 pre-registered locks, and an isolated zero-context adversarial
-            skeptic designed to break weak ideas early.
+            Before writing analysis code, every idea runs through a live data-slice probe, an 8-layer prior-art
+            check, SHA-256 pre-registered criteria locks, and an isolated automated LLM review (distinct from human
+            peer review) designed to catch leakage and weak proxies early.
           </p>
         </div>
         <div class="principle-col">
@@ -571,12 +577,13 @@ function renderGraveyardTeaser(): string {
         </div>
       </div>
       <ul class="graveyard-ledger" aria-label="Killed ideas breakdown">
-        <li><span>Ideas screened by Discovery Factory</span><strong>${gy.total_screened_factory}</strong></li>
-        <li><span>Killed before writing pipeline code</span><strong>${gy.factory_killed} (${gy.factory_rejection_rate_pct.toFixed(1)}%)</strong></li>
+        <li><span>Ideas screened before writing pipeline code</span><strong>${gy.total_screened_factory}</strong></li>
+        <li><span>Rejected or deprioritized early</span><strong>${gy.factory_killed} (${gy.factory_rejection_rate_pct.toFixed(1)}%)</strong></li>
         <li><span>Already done or academically crowded</span><strong>${cats.ALREADY_DONE || 0}</strong></li>
-        <li><span>Physics, resolution, or signal collapse</span><strong>${cats.PHYSICS_SNR || 0}</strong></li>
-        <li><span>Data mirages, auth blocks, or closed negatives</span><strong>${(cats.DATA_MIRAGE || 0) + (cats.CLOSED_NEGATIVE || 0)}</strong></li>
-        <li><span>Pre-lock candidates surviving red-team</span><strong>${gy.factory_survived}</strong></li>
+        <li><span>Physics, resolution, or signal limit</span><strong>${cats.PHYSICS_SNR || 0}</strong></li>
+        <li><span>Data, access, or closed-negative limits</span><strong>${(cats.DATA_MIRAGE || 0) + (cats.CLOSED_NEGATIVE || 0)}</strong></li>
+        <li><span>Deprioritized scope or merged duplicates</span><strong>${(cats.DEPRIORITIZED_SCOPE || 0) + (cats.MERGED_DUPLICATE || 0)}</strong></li>
+        <li><span>Pre-lock candidates still queued</span><strong>${gy.factory_survived}</strong></li>
       </ul>
     </div>
   `;
@@ -602,7 +609,7 @@ function renderKilledIdeasPage(): string {
       </p>
     </div>
 
-    <ol class="funnel-strip" aria-label="Four-gate anti-slop screening funnel">
+    <ol class="funnel-strip" aria-label="Four-gate pre-registration screening funnel">
       <li>
         <span class="funnel-step-tag">GATE 01 · LIVE DATA PROBE</span>
         <strong>n &ge; 20 Payload &amp; License Check</strong>
@@ -614,14 +621,14 @@ function renderKilledIdeasPage(): string {
         <p>Checks Europe PMC full-text, OpenAlex multidisciplinary works, dataset DOI citations, Zenodo, OpenAIRE, arXiv, and NSF grants.</p>
       </li>
       <li>
-        <span class="funnel-step-tag">GATE 03 · ISOLATED RED-TEAM</span>
-        <strong>Zero-Context Pro Idea Skeptic</strong>
-        <p>Sees only raw probe JSON and literature hits—zero sales pitch. Kills impossible resolution, confounders, and hyped proxies.</p>
+        <span class="funnel-step-tag">GATE 03 · AUTOMATED SKEPTIC</span>
+        <strong>Zero-Context LLM Audit (Pre-Peer Review)</strong>
+        <p>Sees only raw probe JSON and literature hits—zero sales pitch. Flags impossible resolution, confounders, and weak proxies early.</p>
       </li>
       <li>
         <span class="funnel-step-tag">GATE 04 · PERMANENT MEMORY</span>
         <strong>Public Graveyard &amp; Negative DOIs</strong>
-        <p>Logs every kill permanently so neither agents nor humans waste effort re-pitching dead ends, and publishes closed negatives openly.</p>
+        <p>Logs every kill permanently so effort is not wasted re-pitching dead ends, and publishes closed negative benchmarks openly.</p>
       </li>
     </ol>
 
@@ -629,7 +636,12 @@ function renderKilledIdeasPage(): string {
       <button type="button" class="filter-btn" data-gy-filter="all" aria-pressed="true">All Killed (${gy.total_killed_public})</button>
       <button type="button" class="filter-btn" data-gy-filter="ALREADY_DONE" aria-pressed="false">Already Done (${cats.ALREADY_DONE || 0})</button>
       <button type="button" class="filter-btn" data-gy-filter="PHYSICS_SNR" aria-pressed="false">Physics / Signal Limit (${cats.PHYSICS_SNR || 0})</button>
-      <button type="button" class="filter-btn" data-gy-filter="DATA_MIRAGE" aria-pressed="false">Data Mirage (${cats.DATA_MIRAGE || 0})</button>
+      <button type="button" class="filter-btn" data-gy-filter="DATA_MIRAGE" aria-pressed="false">Data / Access Limit (${cats.DATA_MIRAGE || 0})</button>
+      ${
+        (cats.DEPRIORITIZED_SCOPE || 0) > 0
+          ? `<button type="button" class="filter-btn" data-gy-filter="DEPRIORITIZED_SCOPE" aria-pressed="false">Deprioritized (${cats.DEPRIORITIZED_SCOPE})</button>`
+          : ""
+      }
       <button type="button" class="filter-btn" data-gy-filter="CLOSED_NEGATIVE" aria-pressed="false">Closed Negative (${cats.CLOSED_NEGATIVE || 0})</button>
       ${
         (cats.MERGED_DUPLICATE || 0) > 0
@@ -762,7 +774,7 @@ function renderInvestigationsPage(): string {
           <article class="dossier-card" data-group="${grp}" data-haystack="${esc(haystack)}">
             <div class="dossier-top">
               <span class="${badge.cls}">${esc(badge.text)}</span>
-              <span>${esc(opp.opportunity_id)}</span>
+              <span>${esc(opp.domain)}</span>
             </div>
             <h3>${esc(opp.title)}</h3>
             <p>${esc(opp.thesis_summary)}</p>
@@ -781,16 +793,32 @@ function renderPlatesPage(): string {
   const plates: Array<{ id: string; code: string; title: string; badge: string; mediaUrl: string; caption: string }> = [
     {
       id: "featured-p01",
-      code: "PLATE 01 · FOLDOUT MAP",
-      title: "Widefield Survey Atlas Foldout — Release #1: 78 rpm Mains-Hum Metrology (Paper A v1.2.0)",
-      badge: "Widefield Survey Atlas · Plate 01 (Release #1 — L4 Benchmark)",
-      mediaUrl: "./assets/plates/foldout-map-plate.png",
+      code: "PLATE 01 · BARE-EARTH LIDAR",
+      title: FEATURED_PLATES.plate01.title,
+      badge: FEATURED_PLATES.plate01.badge,
+      mediaUrl: "./assets/plates/foldout-map-plate.webp",
       caption: FEATURED_PLATES.plate01.summary,
+    },
+    {
+      id: "featured-p02",
+      code: "PLATE 02 · MEDIEVAL BINDINGS",
+      title: FEATURED_PLATES.plate02.title,
+      badge: FEATURED_PLATES.plate02.badge,
+      mediaUrl: "./assets/plates/plate02-manuscript.webp",
+      caption: FEATURED_PLATES.plate02.summary,
+    },
+    {
+      id: "featured-p03",
+      code: "PLATE 03 · PLANETARY GEOLOGY",
+      title: FEATURED_PLATES.plate03.title,
+      badge: FEATURED_PLATES.plate03.badge,
+      mediaUrl: "./assets/plates/plate03-crater.webp",
+      caption: FEATURED_PLATES.plate03.summary,
     },
     ...data.public_media
       .map((m, idx) => ({
         id: m.id,
-        code: `PLATE ${String(idx + 2).padStart(2, "0")} · ${m.project_id.toUpperCase()}`,
+        code: `PLATE ${String(idx + 4).padStart(2, "0")} · ${PROJECT_LABELS[m.project_id] || m.project_id.toUpperCase()}`,
         title: m.title,
         badge: m.epistemic_badge,
         mediaUrl: m.media_url,
@@ -914,36 +942,36 @@ function renderResearchersPage(): string {
       </div>
 
       <p>
-        <strong>${esc(data.brand.name)}</strong> is an independent scientific research institute founded by
+        <strong>${esc(data.brand.name)}</strong> is an independent open-archive research project by
         <strong>${esc(data.brand.founder)}</strong> in <strong>${esc(data.brand.location)}</strong>
-        (${renderOrcidBadge()}). We combine reproducible multi-physics signal processing with adversarially
-        audited screening to examine overlooked public archives—producing concise, verification-ready
-        dossiers and open scientific benchmarks for museum curators, geological surveys, heritage agencies,
-        and university laboratories.
+        (${renderOrcidBadge()}). It combines reproducible multi-physics signal processing with
+        pre-registered controls and automated sanity checks to test overlooked public archives — producing
+        concise verification dossiers, open benchmarks, and negative results for museum curators,
+        geological surveys, heritage agencies, and university laboratories.
       </p>
 
       <h2>Scientific Integrity &amp; Epistemic Discipline</h2>
       <div class="prose-split">
         <ul class="rule-list">
           <li><strong>Pre-Registered Criteria &amp; Holdout Controls</strong>Every study locks its evaluation thresholds via SHA-256 prior to running blind sweeps. Detectors must recover known physical controls against realistic confounders before advancing.</li>
-          <li><strong>Zero-Context Adversarial Red-Teaming &amp; Specialist Review Boundary</strong>Before any benchmark or candidate dossier closes, an isolated red-team skeptic audits raw data tables, prior literature, and visual plates specifically to hunt leakage or confounders. AI-assisted plate inspection under solo oversight is explicitly distinguished from independent human specialist peer review and external physical-speed replication—which remain required before Level-5 operational claims.</li>
+          <li><strong>Automated Red-Team Audits vs. Human Peer Review</strong>Before any benchmark or candidate dossier closes, an isolated automated LLM review checks raw data tables, prior literature, and visual plates specifically to hunt leakage or confounders. Automated LLM inspection and solo oversight are explicitly distinguished from independent human specialist adjudication, formal peer review, and external physical replication — all of which remain required before operational claims.</li>
         </ul>
         <ul class="rule-list">
-          <li><strong>Honest Candidate Boundaries</strong>An anomaly in public data is never labelled a confirmed discovery until an independent physical measurement, catalog check, or holding custodian adjudicates it. Today we transparently track <strong>${sc.externally_confirmed_discoveries} externally confirmed findings</strong> while confidential custodian checks and preprint reviews progress.</li>
-          <li><strong>Open Negative Results &amp; Benchmarks</strong>When a method hits a real physical limit—as in our 98-site Australian continental potential-field crater study or quarantined 78 rpm test-disc audit—we freeze and publish the open benchmark rather than tuning away inconvenient failures.</li>
+          <li><strong>Honest Candidate Boundaries</strong>An anomaly in public data is never labelled a confirmed discovery until an independent physical measurement, catalog check, or holding custodian adjudicates it. Today we transparently track <strong>${sc.externally_confirmed_discoveries} externally confirmed findings</strong> while confidential custodian checks and specialist reviews progress.</li>
+          <li><strong>Open Negative Results &amp; Benchmarks</strong>When a method hits a real physical limit — as in our Australian continental potential-field crater study or quarantined 78 rpm test-disc audit — we freeze and publish the open benchmark rather than tuning away inconvenient failures.</li>
         </ul>
       </div>
 
       <h2>Pre-Registration &amp; Prior-Art Crowding Radar</h2>
       <p>
-        Widefield Research operates strictly as a human-PI-led institute built around falsification-gated
-        screening—never as a high-volume paper mill. Every candidate niche must clear a live <code>n &ge; 20</code>
-        file-header and license probe, a fault-isolated 8-layer prior-art radar (Europe PMC full-text, OpenAlex
-        multidisciplinary works, dataset-DOI citation graphs, Zenodo, OpenAIRE, arXiv, NSF awards, and GitHub),
-        and an isolated adversarial skeptic before a single pipeline runs.
+        Widefield Research is a solo, falsification-gated screening project — never a high-volume paper mill.
+        Every candidate niche must clear a live <code>n &ge; 20</code> file-header and license probe, an
+        8-layer prior-art check (Europe PMC full-text, OpenAlex multidisciplinary works, dataset-DOI citation
+        graphs, Zenodo, OpenAIRE, arXiv, NSF awards, and GitHub), and an isolated automated skeptic check
+        before a single pipeline runs.
         ${
           data.killed_ideas_graveyard
-            ? ` We publish every rejected concept and closed negative track in our <a href="#killed-ideas" data-route="killed-ideas">public Killed Ideas Graveyard (${data.killed_ideas_graveyard.total_killed_public} entries)</a>.`
+            ? ` Every rejected concept and closed negative track is logged openly in our <a href="#killed-ideas" data-route="killed-ideas">public Killed Ideas Graveyard (${data.killed_ideas_graveyard.total_killed_public} entries)</a>.`
             : ""
         }
       </p>
@@ -986,13 +1014,18 @@ function renderResearchersPage(): string {
         toward a verified contribution, we follow standard academic authorship, official registry reporter
         attribution, and permanent CERN/Zenodo DOI archiving once cleared for public release.
       </p>
+      <p style="font-size:0.92rem;color:var(--ink)">
+        <strong>Direct Contact:</strong>
+        <a href="mailto:research@widefieldresearch.org">research@widefieldresearch.org</a>
+        <span style="color:var(--ink-soft)"> — Jack Taylor (Sydney, Australia)</span>
+      </p>
       <p style="font-size:0.88rem;color:var(--ink-soft)">${esc(data.brand.public_contact_note)}</p>
       <p style="font-size:0.88rem;color:var(--ink-soft)">
-        <strong>Verified Institutional Anchors:</strong>
-        <a href="https://github.com/widefield-research" target="_blank" rel="noopener noreferrer">GitHub Organization (widefield-research)</a> ·
-        <a href="https://zenodo.org/communities/widefield-research/" target="_blank" rel="noopener noreferrer">Zenodo Community (widefield-research)</a> ·
-        <a href="https://doi.org/10.31223/X5ZN79" target="_blank" rel="noopener noreferrer">Project 02 EarthArXiv Preprint (DOI: 10.31223/X5ZN79)</a> ·
-        <a href="https://doi.org/10.5281/zenodo.25718898" target="_blank" rel="noopener noreferrer">Project 02 Zenodo Benchmark (DOI: 10.5281/zenodo.25718898)</a> ·
+        <strong>Verified Public Anchors:</strong>
+        <a href="https://github.com/widefield-research" target="_blank" rel="noopener noreferrer">GitHub (widefield-research)</a> ·
+        <a href="https://zenodo.org/communities/widefield-research/" target="_blank" rel="noopener noreferrer">Zenodo Community</a> ·
+        <a href="https://doi.org/10.31223/X5ZN79" target="_blank" rel="noopener noreferrer">EarthArXiv Preprint (10.31223/X5ZN79)</a> ·
+        <a href="https://doi.org/10.5281/zenodo.25718898" target="_blank" rel="noopener noreferrer">Zenodo Benchmark (10.5281/zenodo.25718898)</a> ·
         ${renderOrcidBadge()}
       </p>
     </article>
